@@ -656,5 +656,34 @@ const products = [
       "apparel",
       "mens"
     ]
+  },
+  {
+    id: "d47f6559-aa6b-4016-b694-9dc4608e7902",
+    image: "images/products/backpack.jpg",
+    name: "Medium Everyday Backpack",
+    rating: {
+      stars: 4,
+      count: 583
+    },
+    priceCents: 3000,
+    keywords: [
+      "pack",
+      "backpack",
+    ]
+  },
+  {
+    id: "b87ca73d-fc73-4edf-8f89-feed964e923a",
+    image: "images/products/umbrella.jpg",
+    name: "Green Umbrella",
+    rating: {
+      stars: 3.5,
+      count: 142
+    },
+    priceCents: 1500,
+    keywords: [
+      "umbrella",
+      "rain",
+      "cover",
+    ]
   }
 ];
