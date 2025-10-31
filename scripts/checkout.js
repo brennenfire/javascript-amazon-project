@@ -20,7 +20,7 @@ cart.forEach((cartItem) =>
 
     cartSummaryHTML += 
     `
-      <div class="cart-item-container">
+      <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
               <div class="delivery-date">
                 Delivery date: Tuesday, June 21
               </div>
@@ -108,5 +108,6 @@ cart.forEach((cartItem) =>
         {
           const productId =  link.dataset.productId;
           removeFromCart(productId);
+          document.querySelector(`.js-cart-item-container-${productId}`).remove();
         });
     })
