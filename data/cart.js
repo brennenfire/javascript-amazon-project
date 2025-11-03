@@ -51,12 +51,32 @@ export function addToCart(productId, quantity)
   {
     const newCart = [];
     cart.forEach((cartItem) => 
-      {
-        if(cartItem.productId != productId)
-          newCart.push(cartItem);
-      })
+    {
+      if(cartItem.productId != productId)
+        newCart.push(cartItem);
+    })
 
     cart = newCart;
+
+    saveToStorage();
+  }
+
+  export function calculateQuantity()
+  {
+    let cartQuantity = 0;
+    cart.forEach((item) => {cartQuantity += item.quantity;});
+    saveToStorage();
+
+    return cartQuantity;
+  }
+
+  export function updateQuantity(productId, newQuantity)
+  {
+    cart.forEach((cartItem) => 
+    {
+      if(cartItem.productId === productId)
+        cartItem.quantity = newQuantity;
+    })
 
     saveToStorage();
   }

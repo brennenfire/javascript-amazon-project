@@ -1,4 +1,4 @@
-  import {cart, addToCart} from '../data/cart.js';
+  import {cart, addToCart, calculateQuantity} from '../data/cart.js';
   import {products} from '../data/products.js'
   import {formatCurrency} from './utils/money.js';
   
@@ -59,26 +59,20 @@
        </div>
     `
   });
+  document.querySelector('.js-cart-quantity').innerHTML = calculateQuantity();
 
   function updateCartQuantity(added)
   {
-    let cartQuantity = 0;
+    document.querySelector('.js-cart-quantity').innerHTML = calculateQuantity();
+    added.classList.add('added-to-cart-checkmark');
 
-      cart.forEach((cartItem) => 
-      {
-        cartQuantity += cartItem.quantity;
-      })
+    if(addedMessageTimeoutId)
+      clearTimeout(addedMessageTimeoutId);
+    const timeoutId = setTimeout(() => {
+      added.classList.remove('added-to-cart-checkmark');
+    }, 2000);
 
-      document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-      added.classList.add('added-to-cart-checkmark');
-
-      if(addedMessageTimeoutId)
-        clearTimeout(addedMessageTimeoutId);
-      const timeoutId = setTimeout(() => {
-        added.classList.remove('added-to-cart-checkmark');
-      }, 2000);
-
-      addedMessageTimeoutId = timeoutId;
+    addedMessageTimeoutId = timeoutId;
   }
 
   let addedMessageTimeoutId;
