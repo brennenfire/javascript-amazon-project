@@ -1,37 +1,20 @@
 import {cart, removeFromCart, calculateQuantity, updateQuantity, updateDeliveryOption} from '../data/cart.js';
-import {products} from '../data/products.js';
+import {products, getProduct} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
-import {deliveryOptions} from '../data/delivery.js';
+import {deliveryOptions, getDeliveryOption} from '../data/delivery.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 
 //hello();
 
-export function renderOrderSummary()
+function renderOrderSummary()
 {
   let cartSummaryHTML = '';
 
   cart.forEach((cartItem) => 
   {
-    const productId = cartItem.productId;
-
-    let matchingProduct;
-
-    products.forEach((product) => 
-    {
-      if(product.id === productId)
-      {
-        matchingProduct = product;
-      }
-    })
-
-    let deliveryOption;
-
-    deliveryOptions.forEach((option) => 
-    {
-      if(cartItem.deliveryOptionId === option.id)
-        deliveryOption = option;
-    })
+    let matchingProduct = getProduct(cartItem.productId);
+    let deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);
 
     cartSummaryHTML += 
     `
@@ -170,7 +153,69 @@ export function renderOrderSummary()
   })
 }
 
+function renderPaymentSummary()
+{
+  let productPriceCents = 0;
+  let shippingPriceCents = 0;
+
+  cart.forEach((cartItem) => 
+  {
+    let product = getProduct(cartItem.productId);
+    let option = getDeliveryOption(cartItem.deliveryOptionId);
+
+    productPriceCents += product.priceCents * cartItem.quantity;
+    shippingPriceCents += option.priceCents;
+  })
+
+  const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
+  const taxCents = totalBeforeTaxCents * 0.1;
+
+  const totalCents = totalBeforeTaxCents + taxCents;
+
+  const paymentSummaryHTML = 
+  `
+    <div class="payment-summary-title">
+      Order Summary
+    </div>
+
+    <div class="payment-summary-row">
+      <div>Items (3):</div>
+      <div class="payment-summary-money">$${formatCurrency(productPriceCents)}</div>
+    </div>
+
+    <div class="payment-summary-row">
+      <div>Shipping &amp; handling:</div>
+      <div class="payment-summary-money">$${formatCurrency(shippingPriceCents)}</div>
+    </div>
+
+    <div class="payment-summary-row subtotal-row">
+      <div>Total before tax:</div>
+      <div class="payment-summary-money">$${formatCurrency(totalBeforeTaxCents)}</div>
+    </div>
+
+    <div class="payment-summary-row">
+      <div>Estimated tax (10%):</div>
+      <div class="payment-summary-money">$${formatCurrency(taxCents)}</div>
+    </div>
+
+    <div class="payment-summary-row total-row">
+      <div>Order total:</div>
+      <div class="payment-summary-money">$${formatCurrency(totalCents)}</div>
+    </div>
+
+    <button class="place-order-button button-primary">
+      Place your order
+    </button>
+  `
+
+  console.log(paymentSummaryHTML);
+
+  document.querySelector('.js-payment-summary').innerHTML = paymentSummaryHTML;
+
+}
+
 renderOrderSummary();
+renderPaymentSummary();
 
 
 //hello();
