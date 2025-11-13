@@ -1,15 +1,14 @@
 import {cart, removeFromCart, calculateQuantity, updateQuantity, updateDeliveryOption} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
-import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import {deliveryOptions} from '../data/delivery.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 
 //hello();
 
-function renderOrderSummary()
+export function renderOrderSummary()
 {
-
   let cartSummaryHTML = '';
 
   cart.forEach((cartItem) => 
@@ -128,50 +127,50 @@ function renderOrderSummary()
     });
   })
 
+//console.log(cartSummaryHTML);
+
+  document.querySelectorAll('.js-delete-link').forEach((link) => 
+  {
+    link.addEventListener('click', () => 
+      {
+        const productId =  link.dataset.productId;
+        removeFromCart(productId);
+        document.querySelector(`.js-cart-item-container-${productId}`).remove();
+        document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
+      });
+  })
+
+  document.querySelectorAll('.js-update-link').forEach((link) => 
+  {
+    link.addEventListener('click', () => 
+      {
+        const productId =  link.dataset.productId;
+        document.querySelector(`.js-cart-item-container-${productId}`).classList.add('is-editing-quantity');
+        //document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
+      });
+  })
+
+  document.querySelectorAll('.js-save-link').forEach((link) => 
+  {
+    link.addEventListener('click', () => 
+      {
+        const productId =  link.dataset.productId;
+        const newQuantity = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
+        
+        if(newQuantity >= 0 && newQuantity < 1000)
+        {
+          updateQuantity(productId ,newQuantity);
+          document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
+          document.querySelector('.js-quantity-label').innerHTML = newQuantity;
+        }
+        
+        document.querySelector(`.js-cart-item-container-${productId}`).classList.remove('is-editing-quantity');
+        //document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
+      });
+  })
 }
 
 renderOrderSummary();
 
-console.log(cartSummaryHTML);
-
-document.querySelectorAll('.js-delete-link').forEach((link) => 
-{
-  link.addEventListener('click', () => 
-    {
-      const productId =  link.dataset.productId;
-      removeFromCart(productId);
-      document.querySelector(`.js-cart-item-container-${productId}`).remove();
-      document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
-    });
-})
-
-document.querySelectorAll('.js-update-link').forEach((link) => 
-{
-  link.addEventListener('click', () => 
-    {
-      const productId =  link.dataset.productId;
-      document.querySelector(`.js-cart-item-container-${productId}`).classList.add('is-editing-quantity');
-      //document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
-    });
-})
-
-document.querySelectorAll('.js-save-link').forEach((link) => 
-{
-  link.addEventListener('click', () => 
-    {
-      const productId =  link.dataset.productId;
-      const newQuantity = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
-      
-      if(newQuantity >= 0 && newQuantity < 1000)
-      {
-        updateQuantity(productId ,newQuantity);
-        document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
-        document.querySelector('.js-quantity-label').innerHTML = newQuantity;
-      }
-      
-      document.querySelector(`.js-cart-item-container-${productId}`).classList.remove('is-editing-quantity');
-      //document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
-    });
-})
 
 //hello();
