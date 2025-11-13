@@ -3,9 +3,6 @@ import {products, getProduct} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 import {deliveryOptions, getDeliveryOption} from '../data/delivery.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
-
-//hello();
 
 function renderOrderSummary()
 {
@@ -107,6 +104,7 @@ function renderOrderSummary()
       const {productId, deliveryOptionId} = element.dataset;
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
+      renderPaymentSummary();
     });
   })
 
@@ -121,6 +119,8 @@ function renderOrderSummary()
         document.querySelector(`.js-cart-item-container-${productId}`).remove();
         document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
       });
+
+    renderPaymentSummary();
   })
 
   document.querySelectorAll('.js-update-link').forEach((link) => 
@@ -143,6 +143,8 @@ function renderOrderSummary()
         if(newQuantity >= 0 && newQuantity < 1000)
         {
           updateQuantity(productId ,newQuantity);
+          renderOrderSummary();
+          renderPaymentSummary();
           document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
           document.querySelector('.js-quantity-label').innerHTML = newQuantity;
         }
@@ -208,14 +210,8 @@ function renderPaymentSummary()
     </button>
   `
 
-  console.log(paymentSummaryHTML);
-
   document.querySelector('.js-payment-summary').innerHTML = paymentSummaryHTML;
-
 }
 
 renderOrderSummary();
 renderPaymentSummary();
-
-
-//hello();
