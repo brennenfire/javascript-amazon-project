@@ -1,7 +1,7 @@
 import {cart, removeFromCart, calculateQuantity, updateQuantity, updateDeliveryOption} from '../data/cart.js';
 import {products, getProduct} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
-import {deliveryOptions, getDeliveryOption} from '../data/delivery.js';
+import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../data/delivery.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
 function renderOrderSummary()
@@ -17,7 +17,7 @@ function renderOrderSummary()
     `
       <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
         <div class="delivery-date">
-          Delivery date: ${dayjs().add(deliveryOption.deliveryDays, 'days').format('dddd, MMMM D')}
+          Delivery date: ${calculateDeliveryDate(deliveryOption)}
         </div>
 
         <div class="cart-item-details-grid">
@@ -33,7 +33,7 @@ function renderOrderSummary()
             </div>
             <div class="product-quantity">
               <span>
-                Quantity: <span class="quantity-label js-quantity-label">${cartItem.quantity}</span>
+                Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">${cartItem.quantity}</span>
               </span>
               <span class="update-quantity-link link-primary js-update-link" data-product-id="${matchingProduct.id}">
                 Update
@@ -78,7 +78,7 @@ function renderOrderSummary()
             name="delivery-option-${matchingProduct.id}">
           <div>
             <div class="delivery-option-date">
-              ${dayjs().add(deliveryOption.deliveryDays, 'days').format('dddd, MMMM D')}
+              ${calculateDeliveryDate(deliveryOption)}
             </div>
             <div class="delivery-option-price">
               ${deliveryOption.priceCents === 0 ? 'FREE' : `$${formatCurrency(deliveryOption.priceCents)}`} - Shipping
@@ -93,7 +93,7 @@ function renderOrderSummary()
 
   //console.log(today.add(7, 'days').format('dddd, MMMM D'));
 
-  document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
+  //document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity(); // tu
 
   document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
@@ -105,6 +105,7 @@ function renderOrderSummary()
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
       renderPaymentSummary();
+      renderCheckoutHeader();
     });
   })
 
@@ -116,8 +117,11 @@ function renderOrderSummary()
       {
         const productId =  link.dataset.productId;
         removeFromCart(productId);
-        document.querySelector(`.js-cart-item-container-${productId}`).remove();
-        document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
+        renderOrderSummary();
+        renderPaymentSummary();
+        renderCheckoutHeader();
+        //document.querySelector(`.js-cart-item-container-${productId}`).remove();
+        //document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
       });
 
     renderPaymentSummary();
@@ -131,6 +135,7 @@ function renderOrderSummary()
         document.querySelector(`.js-cart-item-container-${productId}`).classList.add('is-editing-quantity');
         //document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
       });
+    
   })
 
   document.querySelectorAll('.js-save-link').forEach((link) => 
@@ -145,8 +150,9 @@ function renderOrderSummary()
           updateQuantity(productId ,newQuantity);
           renderOrderSummary();
           renderPaymentSummary();
+          renderCheckoutHeader();
           document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
-          document.querySelector('.js-quantity-label').innerHTML = newQuantity;
+          document.querySelector(`.js-quantity-label-${productId}`).innerHTML = newQuantity;
         }
         
         document.querySelector(`.js-cart-item-container-${productId}`).classList.remove('is-editing-quantity');
@@ -159,6 +165,7 @@ function renderPaymentSummary()
 {
   let productPriceCents = 0;
   let shippingPriceCents = 0;
+  let cartQuantity = 0;
 
   cart.forEach((cartItem) => 
   {
@@ -167,6 +174,7 @@ function renderPaymentSummary()
 
     productPriceCents += product.priceCents * cartItem.quantity;
     shippingPriceCents += option.priceCents;
+    cartQuantity += cartItem.quantity;
   })
 
   const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
@@ -181,7 +189,7 @@ function renderPaymentSummary()
     </div>
 
     <div class="payment-summary-row">
-      <div>Items (3):</div>
+      <div>Items (${cartQuantity}):</div>
       <div class="payment-summary-money">$${formatCurrency(productPriceCents)}</div>
     </div>
 
@@ -213,5 +221,30 @@ function renderPaymentSummary()
   document.querySelector('.js-payment-summary').innerHTML = paymentSummaryHTML;
 }
 
+function renderCheckoutHeader()
+{
+  const headerHTML =
+  `
+    <div class="checkout-header-left-section">
+      <a href="amazon.html">
+        <img class="amazon-logo" src="images/amazon-logo.png">
+        <img class="amazon-mobile-logo" src="images/amazon-mobile-logo.png">
+      </a>
+    </div>
+
+    <div class="checkout-header-middle-section">
+      Checkout (<a class="return-to-home-link js-return-to-home-link"
+        href="amazon.html">${calculateQuantity()}</a>)
+    </div>
+
+    <div class="checkout-header-right-section">
+      <img src="images/icons/checkout-lock-icon.png">
+    </div>
+  `
+  
+  document.querySelector('.js-header-content').innerHTML = headerHTML;
+}
+
 renderOrderSummary();
 renderPaymentSummary();
+renderCheckoutHeader();
