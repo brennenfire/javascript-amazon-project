@@ -135,7 +135,6 @@ function renderOrderSummary()
         document.querySelector(`.js-cart-item-container-${productId}`).classList.add('is-editing-quantity');
         //document.querySelector('.js-return-to-home-link').innerHTML = calculateQuantity();
       });
-    
   })
 
   document.querySelectorAll('.js-save-link').forEach((link) => 
