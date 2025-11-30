@@ -4,7 +4,7 @@ import {formatCurrency} from './utils/money.js';
 import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../data/delivery.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
-function renderOrderSummary()
+export function renderOrderSummary()
 {
   let cartSummaryHTML = '';
 
@@ -160,7 +160,7 @@ function renderOrderSummary()
   })
 }
 
-function renderPaymentSummary()
+export function renderPaymentSummary()
 {
   let productPriceCents = 0;
   let shippingPriceCents = 0;
@@ -220,7 +220,7 @@ function renderPaymentSummary()
   document.querySelector('.js-payment-summary').innerHTML = paymentSummaryHTML;
 }
 
-function renderCheckoutHeader()
+export function renderCheckoutHeader()
 {
   const headerHTML =
   `
