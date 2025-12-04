@@ -3,7 +3,7 @@ import {products, getProduct} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../data/delivery.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import '../data/cart-class.js'
+//import '../data/cart-class.js'
 
 export function renderOrderSummary()
 {
@@ -30,7 +30,7 @@ export function renderOrderSummary()
               ${matchingProduct.name}
             </div>
             <div class="product-price">
-              $${formatCurrency(matchingProduct.priceCents)}
+              $${matchingProduct.getPrice()}
             </div>
             <div class="product-quantity">
               <span>
