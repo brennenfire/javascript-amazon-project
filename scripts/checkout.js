@@ -4,6 +4,7 @@ import {formatCurrency} from './utils/money.js';
 import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../data/delivery.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 //import '../data/cart-class.js'
+import '../data/backend-practice.js';
 
 export function renderOrderSummary()
 {
