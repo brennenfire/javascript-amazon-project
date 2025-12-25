@@ -5,7 +5,60 @@ import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../data
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 //import '../data/cart-class.js'
 //import '../data/backend-practice.js';
+import {loadCartTest} from '../data/cart.js';
 
+
+Promise.all([
+  new Promise((resolve) => 
+  {
+    loadProducts(() => 
+    {
+      resolve('value1');
+    });
+  }),
+  new Promise((resolve) =>
+  {
+    loadCartTest(() => 
+    {
+      resolve();
+    });
+  })
+]).then((values) => 
+  {
+    console.log(values);
+    renderOrderSummary(),
+    renderPaymentSummary(),
+    renderCheckoutHeader();
+  });
+
+/*
+new Promise((resolve) => 
+{
+  loadProducts(() => 
+  {
+    resolve('value1');
+  });
+
+}).then((value) => 
+{
+  console.log(value);
+
+  new Promise((resolve) =>
+  {
+    loadCart(() => 
+    {
+      resolve();
+    });
+  });
+}).then(() =>
+{
+  renderOrderSummary();
+  renderPaymentSummary();
+  renderCheckoutHeader();
+});
+*/
+
+/*
 loadProducts(renderCheckout);
 
 function renderCheckout()
@@ -14,6 +67,7 @@ function renderCheckout()
   renderPaymentSummary();
   renderCheckoutHeader();
 }
+*/
 
 export function renderOrderSummary()
 {
