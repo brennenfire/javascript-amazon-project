@@ -1,5 +1,5 @@
 import {cart, removeFromCart, calculateQuantity, updateQuantity, updateDeliveryOption} from '../data/cart.js';
-import {products, getProduct, loadProducts} from '../data/products.js';
+import {products, getProduct, loadProducts, loadProductsFetch} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../data/delivery.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
@@ -9,13 +9,7 @@ import {loadCartTest} from '../data/cart.js';
 
 
 Promise.all([
-  new Promise((resolve) => 
-  {
-    loadProducts(() => 
-    {
-      resolve('value1');
-    });
-  }),
+  loadProductsFetch(),
   new Promise((resolve) =>
   {
     loadCartTest(() => 
