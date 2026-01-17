@@ -73,19 +73,25 @@ export let products = [];
 export function loadProductsFetch()
 {
   const promise = 
-  fetch('https://supersimplebackend.dev/products').then((response) => 
+  fetch('https://supersimplebackend.dev/products')
+  .then((response) => 
   {
     return response.json();
-  }).then((productsData) => 
+  })
+  .then((productsData) => 
+  {
+    products = productsData.map((productDetails) => 
     {
-      products = productsData.map((productDetails) => 
-      {
-        if(productDetails.type === "clothing")
-          return new Clothing(productDetails);
+      if(productDetails.type === "clothing")
+        return new Clothing(productDetails);
 
-        return new Product(productDetails);
-      });
+      return new Product(productDetails);
     });
+  })
+  .catch((error) => 
+  {
+    console.log('unexpected error');
+  });
 
   return promise;
 }
@@ -110,6 +116,10 @@ export function loadProducts(fun)
     console.log('load products');
 
     fun();
+  });
+
+  xhr.addEventListener('error', (error) => {
+    console.error('unexpected error');
   });
 
   xhr.open('GET', 'https://supersimplebackend.dev/products');
