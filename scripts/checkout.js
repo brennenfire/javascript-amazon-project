@@ -8,6 +8,26 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {loadCartTest} from '../data/cart.js';
 
 
+async function loadPage()
+{
+  await loadProductsFetch();
+
+  await new Promise((resolve) =>
+  {
+    loadCartTest(() => 
+    {
+      resolve();
+    });
+  });
+
+  renderOrderSummary();
+  renderPaymentSummary();
+  renderCheckoutHeader();
+}
+
+loadPage();
+
+/*
 Promise.all([
   loadProductsFetch(),
   new Promise((resolve) =>
@@ -24,6 +44,7 @@ Promise.all([
     renderPaymentSummary(),
     renderCheckoutHeader();
   });
+*/
 
 /*
 new Promise((resolve) => 
